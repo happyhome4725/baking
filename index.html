@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff6b9d">
+    <meta name="description" content="맛있는 빵과 케이크를 만드는 베이킹 게임">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="베이킹 마스터">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>🍰 베이킹 마스터 - Baking Master</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 로딩 화면 -->
+    <div id="loading-screen" class="screen active">
+        <div class="loading-content">
+            <div class="loading-icon">🍰</div>
+            <h1>베이킹 마스터</h1>
+            <p>로딩 중...</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 아바타 생성 화면 -->
+    <div id="avatar-screen" class="screen">
+        <div class="screen-header">
+            <h1>👤 아바타 만들기</h1>
+        </div>
+        <div class="avatar-container">
+            <div class="avatar-preview" id="avatar-preview">
+                <div class="avatar-body" id="avatar-body"></div>
+            </div>
+            <div class="customization-panel">
+                <div class="custom-section">
+                    <h3>성별</h3>
+                    <div class="option-row" id="gender-options">
+                        <button class="option-btn active" data-value="male">👨 남성</button>
+                        <button class="option-btn" data-value="female">👩 여성</button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>피부색</h3>
+                    <div class="color-row" id="skin-options">
+                        <button class="color-btn active" data-value="#FFDFC4" style="background:#FFDFC4"></button>
+                        <button class="color-btn" data-value="#F0C8A0" style="background:#F0C8A0"></button>
+                        <button class="color-btn" data-value="#D4A574" style="background:#D4A574"></button>
+                        <button class="color-btn" data-value="#8D5524" style="background:#8D5524"></button>
+                        <button class="color-btn" data-value="#5C3A21" style="background:#5C3A21"></button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>머리 스타일</h3>
+                    <div class="option-row" id="hair-options">
+                        <button class="option-btn active" data-value="short">짧은 머리</button>
+                        <button class="option-btn" data-value="long">긴 머리</button>
+                        <button class="option-btn" data-value="curly">곱슬 머리</button>
+                        <button class="option-btn" data-value="ponytail">포니테일</button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>머리 색상</h3>
+                    <div class="color-row" id="haircolor-options">
+                        <button class="color-btn active" data-value="#2C1810" style="background:#2C1810"></button>
+                        <button class="color-btn" data-value="#8B4513" style="background:#8B4513"></button>
+                        <button class="color-btn" data-value="#FFD700" style="background:#FFD700"></button>
+                        <button class="color-btn" data-value="#FF6B6B" style="background:#FF6B6B"></button>
+                        <button class="color-btn" data-value="#4ECDC4" style="background:#4ECDC4"></button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>눈 모양</h3>
+                    <div class="option-row" id="eyes-options">
+                        <button class="option-btn active" data-value="normal">● ●</button>
+                        <button class="option-btn" data-value="happy">◠ ◠</button>
+                        <button class="option-btn" data-value="wink">● ◡</button>
+                        <button class="option-btn" data-value="star">★ ★</button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>코 모양</h3>
+                    <div class="option-row" id="nose-options">
+                        <button class="option-btn active" data-value="small">∧</button>
+                        <button class="option-btn" data-value="round">◦</button>
+                        <button class="option-btn" data-value="long">│</button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>입 모양</h3>
+                    <div class="option-row" id="mouth-options">
+                        <button class="option-btn active" data-value="smile">◡</button>
+                        <button class="option-btn" data-value="open">○</button>
+                        <button class="option-btn" data-value="cat">ω</button>
+                        <button class="option-btn" data-value="line">—</button>
+                    </div>
+                </div>
+                <div class="custom-section">
+                    <h3>옷 색상</h3>
+                    <div class="color-row" id="clothes-options">
+                        <button class="color-btn active" data-value="#FF6B9D" style="background:#FF6B9D"></button>
+                        <button class="color-btn" data-value="#4ECDC4" style="background:#4ECDC4"></button>
+                        <button class="color-btn" data-value="#FFE66D" style="background:#FFE66D"></button>
+                        <button class="color-btn" data-value="#95E1D3" style="background:#95E1D3"></button>
+                        <button class="color-btn" data-value="#A8E6CF" style="background:#A8E6CF"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="primary-btn start-btn" id="start-game">게임 시작! 🎮</button>
+    </div>
+
+    <!-- 메인 게임 화면 -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <button class="exit-btn" id="exit-btn">🚪 나가기</button>
+            <div class="score-display">
+                <span class="score-icon">⭐</span>
+                <span id="score">0</span>점
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <!-- 아바타 표시 영역 -->
+            <div class="game-avatar" id="game-avatar"></div>
+            
+            <!-- 요리책 -->
+            <div class="cookbook" id="cookbook">
+                <div class="book-cover" id="book-cover">
+                    <div class="book-title">📖 요리책</div>
+                    <div class="book-subtitle">클릭해서 열기</div>
+                </div>
+                <div class="book-pages" id="book-pages">
+                    <div class="book-nav">
+                        <button class="nav-btn" id="prev-page">◀</button>
+                        <span id="page-indicator">1 / 1</span>
+                        <button class="nav-btn" id="next-page">▶</button>
+                    </div>
+                    <div class="recipe-list" id="recipe-list"></div>
+                    <button class="close-book-btn" id="close-book">책 닫기</button>
+                </div>
+            </div>
+            
+            <!-- 냉장고 -->
+            <div class="fridge" id="fridge">
+                <div class="fridge-door" id="fridge-door">
+                    <div class="fridge-handle"></div>
+                    <div class="fridge-label">🧊 냉장고</div>
+                </div>
+                <div class="fridge-inside" id="fridge-inside">
+                    <div class="fridge-shelves" id="fridge-shelves"></div>
+                    <button class="close-fridge-btn" id="close-fridge">닫기</button>
+                </div>
+            </div>
+            
+            <!-- 조리대 -->
+            <div class="workstation" id="workstation">
+                <div class="mixing-bowl" id="mixing-bowl">
+                    <div class="bowl-contents" id="bowl-contents"></div>
+                </div>
+                <div class="selected-ingredients" id="selected-ingredients"></div>
+                <button class="action-btn mix-btn" id="mix-btn" disabled>🥄 젓기</button>
+            </div>
+            
+            <!-- 오븐 -->
+            <div class="oven" id="oven">
+                <div class="oven-display">
+                    <div class="oven-timer" id="oven-timer">00:00</div>
+                    <div class="oven-controls">
+                        <input type="number" id="time-input" min="1" max="300" placeholder="초" disabled>
+                        <button class="oven-btn" id="start-oven" disabled>시작</button>
+                    </div>
+                </div>
+                <div class="oven-window" id="oven-window">
+                    <div class="oven-content" id="oven-content"></div>
+                </div>
+                <div class="oven-result" id="oven-result"></div>
+            </div>
+        </div>
+        
+        <!-- 현재 레시피 표시 -->
+        <div class="current-recipe" id="current-recipe">
+            <div class="recipe-header">
+                <span id="recipe-name">레시피를 선택하세요</span>
+                <button class="recipe-close" id="recipe-close">✕</button>
+            </div>
+            <div class="recipe-details" id="recipe-details"></div>
+        </div>
+        
+        <!-- 새 재료 해금 알림 -->
+        <div class="unlock-modal" id="unlock-modal">
+            <div class="unlock-content">
+                <h2>🎉 새 재료 해금!</h2>
+                <div class="unlocked-item" id="unlocked-item"></div>
+                <button class="primary-btn" id="close-unlock">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
